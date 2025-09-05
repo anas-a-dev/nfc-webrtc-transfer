@@ -1,0 +1,54 @@
+diff --git a/node_modules/react-native-qr-generator/android/build.gradle b/node_modules/react-native-qr-generator/android/build.gradle
+index 9396690..cae7130 100644
+--- a/node_modules/react-native-qr-generator/android/build.gradle
++++ b/node_modules/react-native-qr-generator/android/build.gradle
+@@ -1,12 +1,12 @@
+-
+ buildscript {
+     repositories {
+-        jcenter()
++        google()
++        mavenCentral()
+         maven { url "https://jitpack.io" }
+     }
+ 
+     dependencies {
+-        classpath 'com.android.tools.build:gradle:1.3.1'
++        classpath 'com.android.tools.build:gradle:8.3.2' // use modern AGP
+     }
+ }
+ 
+@@ -17,12 +17,11 @@ def safeExtGet(prop, fallback) {
+ }
+ 
+ android {
+-    compileSdkVersion safeExtGet('compileSdkVersion', 26)
+-    buildToolsVersion safeExtGet('buildToolsVersion', '26.1.0')
+-
++    namespace "com.reactnativeqrgenerator" // add namespace for AGP 8+
++    compileSdkVersion safeExtGet('compileSdkVersion', 34)
+     defaultConfig {
+-        minSdkVersion safeExtGet('minSdkVersion', 16)
+-        targetSdkVersion safeExtGet('targetSdkVersion', 26)
++        minSdkVersion safeExtGet('minSdkVersion', 21)
++        targetSdkVersion safeExtGet('targetSdkVersion', 34)
+ 
+         versionCode 1
+         versionName "1.0.0"
+@@ -33,12 +32,12 @@ android {
+ }
+ 
+ repositories {
++    google()
+     mavenCentral()
+     maven { url "https://jitpack.io" }
+ }
+ 
+ dependencies {
+-    compile "com.facebook.react:react-native:${safeExtGet('reactNativeVersion', '+')}"
+-    compile 'com.github.kenglxn.QRGen:android:2.4.0'
++    implementation "com.facebook.react:react-native:${safeExtGet('reactNativeVersion', '+')}"
++    implementation 'com.github.kenglxn.QRGen:android:2.4.0'
+ }
+-  
+\ No newline at end of file
